@@ -40,6 +40,39 @@ public static class DbSeeder
             await context.SaveChangesAsync();
         }
 
-        // TODO (your exercise): seed the BusinessHours table
+        // Only add business hours if the table is empty
+        if (!await context.BusinessHours.AnyAsync())
+        {
+            var hours = new List<BusinessHours>();
+
+            foreach (var day in Enum.GetValues<DayOfWeek>())
+            {
+                if (day == DayOfWeek.Sunday)
+                {
+                    // Closed day: the times are ignored because IsClosed is true
+                    hours.Add(new BusinessHours
+                    {
+                        DayOfWeek = day,
+                        IsClosed = true,
+                        OpeningTime = new TimeOnly(0, 0),
+                        ClosingTime = new TimeOnly(0, 0)
+                    });
+                }
+                else
+                {
+                    // Open day: 09:00 to 17:00
+                    hours.Add(new BusinessHours
+                    {
+                        DayOfWeek = day,
+                        IsClosed = false,
+                        OpeningTime = new TimeOnly(9, 0),
+                        ClosingTime = new TimeOnly(17, 0)
+                    });
+                }
+            }
+
+            context.BusinessHours.AddRange(hours);
+            await context.SaveChangesAsync();
+        }
     }
 }

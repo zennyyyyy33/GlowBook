@@ -1,0 +1,23 @@
+﻿@model List<GlowBook.Models.Service>
+@{
+    ViewData["Title"] = "Services";
+}
+
+<h1 class="mb-4">Our Services</h1>
+
+<div class="row">
+    @foreach (var service in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">@service.Name</h5>
+                    <p class="card-text">@service.Description</p>
+                    <p class="mb-0">
+                        <strong>R @service.Price.ToString("N2")</strong> · @service.DurationMinutes min
+                    </p>
+                </div>
+            </div>
+        </div>
+    }
+</div>
