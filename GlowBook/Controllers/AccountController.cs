@@ -120,4 +120,11 @@ public class AccountController : Controller
         await _signInManager.SignOutAsync();
         return RedirectToAction("Index", "Home");
     }
+
+    // GET: /Account/AccessDenied  (shown when a logged-in user lacks the required role)
+    [HttpGet]
+    public IActionResult AccessDenied()
+    {
+        return View();
+    }
 }
