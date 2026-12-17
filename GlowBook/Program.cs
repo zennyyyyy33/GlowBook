@@ -1,5 +1,6 @@
 using GlowBook.Data;
 using GlowBook.Models;
+using GlowBook.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -25,12 +26,15 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
     .AddEntityFrameworkStores<ApplicationDbContext>()
     .AddDefaultTokenProviders();
 
-// Tell the login cookie where our own pages will live
+// Tell the login cookie where our own pages live
 builder.Services.ConfigureApplicationCookie(options =>
 {
     options.LoginPath = "/Account/Login";
     options.AccessDeniedPath = "/Account/AccessDenied";
 });
+
+// Our own business-logic services
+builder.Services.AddScoped<IAppointmentService, AppointmentService>();
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();

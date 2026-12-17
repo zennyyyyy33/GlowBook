@@ -1,0 +1,56 @@
+﻿@model GlowBook.ViewModels.BookAppointmentViewModel
+@{
+    ViewData["Title"] = "Book an appointment";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <h1 class="mb-4">Book an appointment</h1>
+
+        <form asp-action="Book" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="ServiceId" class="form-label"></label>
+                <select asp-for="ServiceId" class="form-select">
+                    <option value="">-- Choose a service --</option>
+                    @foreach (var service in Model.Services)
+                    {
+                        <option value="@service.ServiceId" selected="@(Model.ServiceId == service.ServiceId)">
+                            @service.Name (@service.DurationMinutes min, R @service.Price.ToString("N2"))
+                        </option>
+                    }
+                </select>
+                <span asp-validation-for="ServiceId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="AppointmentDate" class="form-label"></label>
+                <input asp-for="AppointmentDate" type="date" class="form-control" />
+                <span asp-validation-for="AppointmentDate" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="StartTime" class="form-label"></label>
+                <select asp-for="StartTime" class="form-select">
+                    <option value="">-- Choose a service and date first --</option>
+                </select>
+                <div id="timesMessage" class="form-text"></div>
+                <span asp-validation-for="StartTime" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CustomerNotes" class="form-label"></label>
+                <textarea asp-for="CustomerNotes" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="CustomerNotes" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-dark w-100">Request booking</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/booking.js" asp-append-version="true"></script>
+}

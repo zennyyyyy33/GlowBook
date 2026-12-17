@@ -1,6 +1,87 @@
-﻿@{
+﻿@model GlowBook.ViewModels.CustomerDashboardViewModel
+@using GlowBook.Models
+@{
     ViewData["Title"] = "My Dashboard";
 }
 
-<h1 class="mb-3">My Dashboard</h1>
-<p class="text-muted">Your upcoming appointments will appear here in a later phase.</p>
+<h1 class="mb-1">Welcome, @Model.FullName</h1>
+<p class="text-muted">Here are your appointments.</p>
+
+@if (TempData["SuccessMessage"] is string successMessage)
+{
+    <div class="alert alert-success" role="alert">@successMessage</div>
+}
+
+<a class="btn btn-dark mb-4" asp-controller="Appointments" asp-action="Book">Book an appointment</a>
+
+<h2 class="h4 mb-3">Upcoming appointments</h2>
+
+@if (!Model.Upcoming.Any())
+{
+    <p class="text-muted">You have no upcoming appointments.</p>
+}
+else
+{
+    <div class="table-responsive mb-5">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Service</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var appointment in Model.Upcoming)
+                {
+                    <tr>
+                        <td>@appointment.Service?.Name</td>
+                        <td>@appointment.AppointmentDate.ToString("ddd, d MMM yyyy")</td>
+                        <td>@appointment.StartTime.ToString("HH:mm") - @appointment.EndTime.ToString("HH:mm")</td>
+                        <td>
+                            <span class="badge @(appointment.Status == AppointmentStatus.Confirmed ? "bg-success" : "bg-warning text-dark")">
+                                @appointment.Status
+                            </span>
+                        </td>
+                        <td>@appointment.CustomerNotes</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+<h2 class="h4 mb-3">Booking history</h2>
+
+@if (!Model.Past.Any())
+{
+    <p class="text-muted">No past appointments yet.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Service</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var appointment in Model.Past)
+                {
+                    <tr>
+                        <td>@appointment.Service?.Name</td>
+                        <td>@appointment.AppointmentDate.ToString("ddd, d MMM yyyy")</td>
+                        <td>@appointment.StartTime.ToString("HH:mm") - @appointment.EndTime.ToString("HH:mm")</td>
+                        <td><span class="badge bg-secondary">@appointment.Status</span></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
