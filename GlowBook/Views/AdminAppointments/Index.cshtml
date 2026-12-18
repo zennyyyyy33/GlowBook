@@ -27,12 +27,60 @@
     <div class="alert alert-danger" role="alert">@errorMessage</div>
 }
 
+<form method="get" asp-controller="AdminAppointments" asp-action="Index" class="row g-2 mb-4">
+    <div class="col-md-4">
+        <label class="form-label small text-muted" for="search">Customer name or email</label>
+        <input type="text" id="search" name="search" value="@Model.Search" class="form-control" placeholder="Search..." />
+    </div>
+
+    <div class="col-md-2">
+        <label class="form-label small text-muted" for="status">Status</label>
+        <select id="status" name="status" class="form-select">
+            <option value="">All</option>
+            @foreach (var status in Enum.GetValues<AppointmentStatus>())
+            {
+                <option value="@status" selected="@(Model.Status == status)">@status</option>
+            }
+        </select>
+    </div>
+
+    <div class="col-md-3">
+        <label class="form-label small text-muted" for="serviceId">Service</label>
+        <select id="serviceId" name="serviceId" class="form-select">
+            <option value="">All services</option>
+            @foreach (var service in Model.Services)
+            {
+                <option value="@service.ServiceId" selected="@(Model.ServiceId == service.ServiceId)">@service.Name</option>
+            }
+        </select>
+    </div>
+
+    <div class="col-md-3"></div>
+
+    <div class="col-md-3">
+        <label class="form-label small text-muted" for="fromDate">From date</label>
+        <input type="date" id="fromDate" name="fromDate" value="@Model.FromDate?.ToString("yyyy-MM-dd")" class="form-control" />
+    </div>
+
+    <div class="col-md-3">
+        <label class="form-label small text-muted" for="toDate">To date</label>
+        <input type="date" id="toDate" name="toDate" value="@Model.ToDate?.ToString("yyyy-MM-dd")" class="form-control" />
+    </div>
+
+    <div class="col-md-6 d-flex align-items-end gap-2">
+        <button type="submit" class="btn btn-dark">Search</button>
+        <a asp-controller="AdminAppointments" asp-action="Index" class="btn btn-outline-secondary">Clear</a>
+    </div>
+</form>
+
 @if (!Model.Appointments.Any())
 {
-    <p class="text-muted">There are no appointments yet.</p>
+    <p class="text-muted">No appointments match your search.</p>
 }
 else
 {
+    <p class="text-muted small">@Model.Appointments.Count appointment(s) found.</p>
+
     <div class="table-responsive">
         <table class="table align-middle">
             <thead>

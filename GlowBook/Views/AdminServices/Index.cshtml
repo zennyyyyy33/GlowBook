@@ -1,0 +1,62 @@
+﻿@model List<GlowBook.Models.Service>
+@{
+    ViewData["Title"] = "Manage Services";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="mb-0">Admin Dashboard</h1>
+    <div class="d-flex gap-2">
+        <a class="btn btn-dark" asp-controller="AdminAppointments" asp-action="Index">Manage appointments</a>
+        <a class="btn btn-outline-dark" asp-controller="AdminServices" asp-action="Index">Manage services</a>
+    </div>
+</div>
+<h1 class="mb-0">Manage Services</h1>
+    <a class="btn btn-dark" asp-controller="AdminServices" asp-action="Create">Add service</a>
+</div>
+
+@if (TempData["SuccessMessage"] is string successMessage)
+{
+    <div class="alert alert-success" role="alert">@successMessage</div>
+}
+
+@if (!Model.Any())
+{
+    <p class="text-muted">There are no services yet.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Duration</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var service in Model)
+                {
+                    <tr>
+                        <td>
+                            @service.Name
+                            <div class="small text-muted">@service.Description</div>
+                        </td>
+                        <td>R @service.Price.ToString("N2")</td>
+                        <td>@service.DurationMinutes min</td>
+                        <td>
+                            <span class="badge @(service.IsActive ? "bg-success" : "bg-secondary")">
+                                @(service.IsActive ? "Active" : "Inactive")
+                            </span>
+                        </td>
+                        <td>
+                            <a class="btn btn-sm btn-outline-dark" asp-controller="AdminServices" asp-action="Edit" asp-route-id="@service.ServiceId">Edit</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

@@ -1,0 +1,21 @@
+﻿@model GlowBook.ViewModels.ServiceFormViewModel
+@{
+    ViewData["Title"] = "Add service";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <h1 class="mb-4">Add service</h1>
+
+        <form asp-controller="AdminServices" asp-action="Create" method="post">
+            <partial name="_ServiceForm" model="Model" />
+
+            <button type="submit" class="btn btn-dark">Save service</button>
+            <a class="btn btn-outline-secondary" asp-controller="AdminServices" asp-action="Index">Cancel</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
