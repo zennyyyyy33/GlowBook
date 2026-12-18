@@ -35,6 +35,7 @@ builder.Services.ConfigureApplicationCookie(options =>
 
 // Our own business-logic services
 builder.Services.AddScoped<IAppointmentService, AppointmentService>();
+builder.Services.AddScoped<IAdminAppointmentService, AdminAppointmentService>();
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();

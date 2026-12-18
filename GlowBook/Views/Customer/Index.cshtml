@@ -12,6 +12,11 @@
     <div class="alert alert-success" role="alert">@successMessage</div>
 }
 
+@if (TempData["ErrorMessage"] is string errorMessage)
+{
+    <div class="alert alert-danger" role="alert">@errorMessage</div>
+}
+
 <a class="btn btn-dark mb-4" asp-controller="Appointments" asp-action="Book">Book an appointment</a>
 
 <h2 class="h4 mb-3">Upcoming appointments</h2>
@@ -31,6 +36,7 @@ else
                     <th>Time</th>
                     <th>Status</th>
                     <th>Notes</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -46,6 +52,13 @@ else
                             </span>
                         </td>
                         <td>@appointment.CustomerNotes</td>
+                        <td>
+                            <form asp-controller="Appointments" asp-action="Cancel" asp-route-id="@appointment.AppointmentId"
+                                  method="post"
+                                  onsubmit="return confirm('Cancel this appointment?');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Cancel</button>
+                            </form>
+                        </td>
                     </tr>
                 }
             </tbody>

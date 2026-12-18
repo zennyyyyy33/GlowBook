@@ -72,6 +72,31 @@ public class AppointmentsController : Controller
         return RedirectToAction("Index", "Customer");
     }
 
+    // POST: /Appointments/Cancel/5  (cancels one of the customer's own bookings)
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Cancel(int id)
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (userId == null)
+        {
+            return Challenge();
+        }
+
+        var result = await _appointmentService.CancelAsync(userId, id);
+
+        if (result.Succeeded)
+        {
+            TempData["SuccessMessage"] = "Your appointment has been cancelled.";
+        }
+        else
+        {
+            TempData["ErrorMessage"] = result.ErrorMessage;
+        }
+
+        return RedirectToAction("Index", "Customer");
+    }
+
     // GET: /Appointments/AvailableTimes?serviceId=1&date=2026-12-21
     // Called by JavaScript; returns the free start times as JSON
     [HttpGet]

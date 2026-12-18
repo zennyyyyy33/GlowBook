@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace GlowBook.Services;
 
-// Returned by BookAsync so the controller knows what happened
+// Returned by BookAsync and CancelAsync so the controller knows what happened
 public record BookingResult(bool Succeeded, string? ErrorMessage = null);
 
 public interface IAppointmentService
@@ -12,6 +12,8 @@ public interface IAppointmentService
     Task<List<TimeOnly>> GetAvailableStartTimesAsync(int serviceId, DateOnly date);
 
     Task<BookingResult> BookAsync(string userId, int serviceId, DateOnly date, TimeOnly startTime, string? notes);
+
+    Task<BookingResult> CancelAsync(string userId, int appointmentId);
 }
 
 public class AppointmentService : IAppointmentService
@@ -134,5 +136,45 @@ public class AppointmentService : IAppointmentService
         {
             BookingLock.Release();
         }
+    }
+
+    public async Task<BookingResult> CancelAsync(string userId, int appointmentId)
+    {
+        // Filtering by UserId means a customer can never load someone else's booking.
+        // If the ID belongs to another customer, we get null, exactly as if it didn't exist.
+        var appointment = await _context.Appointments
+            .FirstOrDefaultAsync(a => a.AppointmentId == appointmentId && a.UserId == userId);
+
+        if (appointment == null)
+        {
+            return new BookingResult(false, "That appointment could not be found.");
+        }
+
+        if (!IsCancellable(appointment))
+        {
+            return new BookingResult(false, "This appointment can no longer be cancelled.");
+        }
+
+        appointment.Status = AppointmentStatus.Cancelled;
+        await _context.SaveChangesAsync();
+
+        return new BookingResult(true);
+    }
+
+    // Decides whether an appointment is allowed to be cancelled
+    private static bool IsCancellable(Appointment appointment)
+    {
+        // Only active bookings can be cancelled
+        var isActive = appointment.Status == AppointmentStatus.Pending
+                    || appointment.Status == AppointmentStatus.Confirmed;
+
+        // TODO 1: build the start of the appointment as a DateTime
+        //         hint: appointment.AppointmentDate.ToDateTime(appointment.StartTime)
+
+        // TODO 2: work out the earliest start time that can still be cancelled
+        //         hint: DateTime.Now.AddHours(24)
+
+        // TODO 3: return true only if the booking is active AND starts after that time
+        return isActive;
     }
 }

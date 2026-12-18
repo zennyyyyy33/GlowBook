@@ -1,0 +1,85 @@
+﻿@model GlowBook.ViewModels.AdminAppointmentsViewModel
+@using GlowBook.Models
+@{
+    ViewData["Title"] = "Manage Appointments";
+}
+
+@functions {
+    string BadgeClass(AppointmentStatus status) => status switch
+    {
+        AppointmentStatus.Pending => "bg-warning text-dark",
+        AppointmentStatus.Confirmed => "bg-success",
+        AppointmentStatus.Completed => "bg-primary",
+        AppointmentStatus.Rejected => "bg-danger",
+        _ => "bg-secondary"
+    };
+}
+
+<h1 class="mb-3">Manage Appointments</h1>
+
+@if (TempData["SuccessMessage"] is string successMessage)
+{
+    <div class="alert alert-success" role="alert">@successMessage</div>
+}
+
+@if (TempData["ErrorMessage"] is string errorMessage)
+{
+    <div class="alert alert-danger" role="alert">@errorMessage</div>
+}
+
+@if (!Model.Appointments.Any())
+{
+    <p class="text-muted">There are no appointments yet.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Customer</th>
+                    <th>Service</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                    <th>Notes</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var appointment in Model.Appointments)
+                {
+                    <tr>
+                        <td>
+                            @appointment.User?.FullName
+                            <div class="small text-muted">@appointment.User?.Email</div>
+                        </td>
+                        <td>@appointment.Service?.Name</td>
+                        <td>@appointment.AppointmentDate.ToString("ddd, d MMM yyyy")</td>
+                        <td>@appointment.StartTime.ToString("HH:mm") - @appointment.EndTime.ToString("HH:mm")</td>
+                        <td><span class="badge @BadgeClass(appointment.Status)">@appointment.Status</span></td>
+                        <td>@appointment.CustomerNotes</td>
+                        <td>
+                            @if (appointment.Status == AppointmentStatus.Pending || appointment.Status == AppointmentStatus.Confirmed)
+                            {
+                                <form asp-controller="AdminAppointments" asp-action="UpdateStatus" asp-route-id="@appointment.AppointmentId"
+                                      method="post" class="d-flex gap-1">
+                                    @if (appointment.Status == AppointmentStatus.Pending)
+                                    {
+                                        <button type="submit" name="status" value="Confirmed" class="btn btn-sm btn-success">Confirm</button>
+                                        <button type="submit" name="status" value="Rejected" class="btn btn-sm btn-outline-danger">Reject</button>
+                                    }
+                                    else
+                                    {
+                                        <button type="submit" name="status" value="Completed" class="btn btn-sm btn-primary">Complete</button>
+                                        <button type="submit" name="status" value="Cancelled" class="btn btn-sm btn-outline-danger">Cancel</button>
+                                    }
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
