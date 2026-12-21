@@ -1,5 +1,54 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model GlowBook.ViewModels.BusinessHoursViewModel
 @{
+    ViewData["Title"] = "Business hours";
 }
+
+<h1 class="mb-3">Business hours</h1>
+
+@if (TempData["SuccessMessage"] is string successMessage)
+{
+    <div class="alert alert-success" role="alert">@successMessage</div>
+}
+
+<form asp-controller="AdminHours" asp-action="Index" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Day</th>
+                    <th>Closed</th>
+                    <th>Opens</th>
+                    <th>Closes</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (var i = 0; i < Model.Days.Count; i++)
+                {
+                    <tr>
+                        <td>
+                            @Model.Days[i].DayOfWeek
+                            <input type="hidden" asp-for="Days[i].BusinessHoursId" />
+                            <input type="hidden" asp-for="Days[i].DayOfWeek" />
+                        </td>
+                        <td>
+                            <input type="checkbox" asp-for="Days[i].IsClosed" class="form-check-input" />
+                        </td>
+                        <td>
+                            <input type="time" name="Days[@i].OpeningTime"
+                                   value="@Model.Days[i].OpeningTime.ToString("HH:mm")" class="form-control" />
+                        </td>
+                        <td>
+                            <input type="time" name="Days[@i].ClosingTime"
+                                   value="@Model.Days[i].ClosingTime.ToString("HH:mm")" class="form-control" />
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <button type="submit" class="btn btn-dark">Save hours</button>
+    <a class="btn btn-outline-secondary" asp-controller="Admin" asp-action="Index">Back</a>
+</form>
