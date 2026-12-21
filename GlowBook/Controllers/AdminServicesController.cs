@@ -93,4 +93,36 @@ public class AdminServicesController : Controller
         TempData["SuccessMessage"] = $"Service \"{model.Name.Trim()}\" was updated.";
         return RedirectToAction(nameof(Index));
     }
+
+    // GET: /Admin/Services/Delete/3  (asks "are you sure?")
+    [HttpGet("Delete/{id:int}")]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var service = await _serviceManagement.GetAsync(id);
+        if (service == null)
+        {
+            return NotFound();
+        }
+
+        return View(service);
+    }
+
+    // POST: /Admin/Services/Delete/3  (really deletes)
+    [HttpPost("Delete/{id:int}")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> DeleteConfirmed(int id)
+    {
+        var result = await _serviceManagement.DeleteAsync(id);
+
+        if (result.Succeeded)
+        {
+            TempData["SuccessMessage"] = "The service was deleted.";
+        }
+        else
+        {
+            TempData["ErrorMessage"] = result.ErrorMessage;
+        }
+
+        return RedirectToAction(nameof(Index));
+    }
 }
