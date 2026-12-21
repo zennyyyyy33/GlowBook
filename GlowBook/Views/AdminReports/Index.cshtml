@@ -1,0 +1,144 @@
+﻿@model GlowBook.ViewModels.ReportViewModel
+@using GlowBook.Models
+@{
+    ViewData["Title"] = "Reports";
+}
+
+@functions {
+    // Whole-number percentages, so the CSS width never contains a decimal comma
+    int Percent(int value, int max) => max == 0 ? 0 : value * 100 / max;
+}
+
+<h1 class="mb-3">Reports</h1>
+
+<form method="get" asp-controller="AdminReports" asp-action="Index" class="row g-2 mb-4">
+    <div class="col-md-3">
+        <label class="form-label small text-muted" for="fromDate">From date</label>
+        <input type="date" id="fromDate" name="fromDate" value="@Model.FromDate?.ToString("yyyy-MM-dd")" class="form-control" />
+    </div>
+    <div class="col-md-3">
+        <label class="form-label small text-muted" for="toDate">To date</label>
+        <input type="date" id="toDate" name="toDate" value="@Model.ToDate?.ToString("yyyy-MM-dd")" class="form-control" />
+    </div>
+    <div class="col-md-6 d-flex align-items-end gap-2">
+        <button type="submit" class="btn btn-dark">Run report</button>
+        <a asp-controller="AdminReports" asp-action="Index" class="btn btn-outline-secondary">All time</a>
+    </div>
+</form>
+
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+@if (ViewData.ModelState.IsValid)
+{
+    <p class="text-muted small">
+        Showing
+        @if (Model.FromDate.HasValue || Model.ToDate.HasValue)
+        {
+            <span>
+                @(Model.FromDate?.ToString("d MMM yyyy") ?? "the beginning")
+                to
+                @(Model.ToDate?.ToString("d MMM yyyy") ?? "today and beyond")
+            </span>
+        }
+        else
+        {
+            <span>all time</span>
+        }
+    </p>
+
+    <div class="row g-3 mb-5">
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="text-muted small">Total bookings</div>
+                    <div class="display-6">@Model.TotalBookings</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="text-muted small">Completed</div>
+                    <div class="display-6">@Model.CompletedBookings</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="text-muted small">Revenue (completed bookings)</div>
+                    <div class="display-6">R @Model.TotalRevenue.ToString("N2")</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (Model.TotalBookings == 0)
+    {
+        <p class="text-muted">There are no bookings in this period.</p>
+    }
+    else
+    {
+        var maxStatus = Model.ByStatus.Max(s => s.Count);
+        var maxDay = Model.ByWeekday.Max(d => d.Count);
+
+        <div class="row g-5">
+            <div class="col-lg-6">
+                <h2 class="h4 mb-3">Bookings by status</h2>
+                @foreach (var row in Model.ByStatus)
+                {
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between small">
+                            <span>@row.Status</span>
+                            <span>@row.Count</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar bg-dark" role="progressbar" style="width: @(Percent(row.Count, maxStatus))%"></div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <div class="col-lg-6">
+                <h2 class="h4 mb-3">Busiest days</h2>
+                @foreach (var row in Model.ByWeekday)
+                {
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between small">
+                            <span>@row.Day</span>
+                            <span>@row.Count</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar bg-secondary" role="progressbar" style="width: @(Percent(row.Count, maxDay))%"></div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <h2 class="h4 mt-5 mb-3">By service</h2>
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Service</th>
+                        <th>Bookings</th>
+                        <th>Completed</th>
+                        <th class="text-end">Revenue</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var row in Model.ByService)
+                    {
+                        <tr>
+                            <td>@row.ServiceName</td>
+                            <td>@row.TotalBookings</td>
+                            <td>@row.CompletedBookings</td>
+                            <td class="text-end">R @row.Revenue.ToString("N2")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+}

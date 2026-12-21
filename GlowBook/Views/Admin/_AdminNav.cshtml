@@ -1,16 +1,7 @@
-@* Admin Navigation Partial View *@
-
-<div class="btn-group" role="group">
-    <a href="@Url.Action("Index", "Admin")" class="btn btn-sm btn-outline-primary">
-        <i class="bi bi-speedometer2"></i> Dashboard
-    </a>
-    <a href="@Url.Action("Appointments", "Admin")" class="btn btn-sm btn-outline-primary">
-        <i class="bi bi-calendar-event"></i> Appointments
-    </a>
-    <a href="@Url.Action("Users", "Admin")" class="btn btn-sm btn-outline-primary">
-        <i class="bi bi-people"></i> Users
-    </a>
-    <a href="@Url.Action("Services", "Admin")" class="btn btn-sm btn-outline-primary">
-        <i class="bi bi-gear"></i> Services
-    </a>
+<div class="d-flex gap-2 flex-wrap">
+    <a class="btn btn-dark" asp-controller="AdminAppointments" asp-action="Index">Manage appointments</a>
+    <a class="btn btn-outline-dark" asp-controller="AdminServices" asp-action="Index">Manage services</a>
+    <a class="btn btn-outline-dark" asp-controller="AdminHours" asp-action="Index">Business hours</a>
+    <a class="btn btn-outline-dark" asp-controller="AdminCustomers" asp-action="Index">Customers</a>
+    <a class="btn btn-outline-dark" asp-controller="AdminReports" asp-action="Index">Reports</a>
 </div>
