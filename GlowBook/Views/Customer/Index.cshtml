@@ -55,7 +55,7 @@ else
                         <td>
                             <form asp-controller="Appointments" asp-action="Cancel" asp-route-id="@appointment.AppointmentId"
                                   method="post"
-                                  onsubmit="return confirm('Cancel this appointment?');">
+                                  data-confirm="Cancel this appointment?">
                                 <button type="submit" class="btn btn-sm btn-outline-danger">Cancel</button>
                             </form>
                         </td>

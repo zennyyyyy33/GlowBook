@@ -1,31 +1,201 @@
+/* ==========================================================================
+   GlowBook theme: white, cream, beige and soft brown
+   Change the colours in :root and the whole site follows.
+   ========================================================================== */
+
+:root {
+    --gb-cream: #faf6ef;
+    --gb-beige: #e9dfd0;
+    --gb-sand: #d8c8b0;
+    --gb-brown: #7a5c43;
+    --gb-brown-dark: #5c4331;
+    --gb-text: #3b2f27;
+    --gb-muted: #8a7a6c;
+    --gb-radius: 0.75rem;
+}
+
+/* ---------- Page basics (kept from the template so the footer sits at the bottom) ---------- */
+
 html {
-  font-size: 14px;
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+    html {
+        font-size: 16px;
+    }
 }
 
 body {
-  margin-bottom: 60px;
+    margin-bottom: 60px;
+    background-color: var(--gb-cream);
+    color: var(--gb-text);
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+/* ---------- Typography ---------- */
+
+h1, h2, h3, h4, h5, h6,
+.navbar-brand {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 600;
+    color: var(--gb-text);
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+.navbar-brand {
+    font-size: 1.4rem;
+    letter-spacing: 0.04em;
+}
+
+a {
+    color: var(--gb-brown);
+}
+
+    a:hover {
+        color: var(--gb-brown-dark);
+    }
+
+.text-muted {
+    color: var(--gb-muted) !important;
+}
+
+/* ---------- Navigation ---------- */
+
+.navbar {
+    border-bottom: 1px solid var(--gb-beige) !important;
+}
+
+    .navbar .nav-link {
+        transition: color 0.2s ease;
+    }
+
+        .navbar .nav-link:hover {
+            color: var(--gb-brown) !important;
+        }
+
+/* ---------- Buttons ---------- */
+
+.btn {
+    border-radius: 0.5rem;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+    .btn:hover {
+        transform: translateY(-1px);
+    }
+
+.btn-dark {
+    --bs-btn-bg: var(--gb-brown);
+    --bs-btn-border-color: var(--gb-brown);
+    --bs-btn-hover-bg: var(--gb-brown-dark);
+    --bs-btn-hover-border-color: var(--gb-brown-dark);
+    --bs-btn-active-bg: var(--gb-brown-dark);
+    --bs-btn-active-border-color: var(--gb-brown-dark);
+    --bs-btn-disabled-bg: var(--gb-sand);
+    --bs-btn-disabled-border-color: var(--gb-sand);
+}
+
+.btn-outline-dark {
+    --bs-btn-color: var(--gb-brown);
+    --bs-btn-border-color: var(--gb-brown);
+    --bs-btn-hover-bg: var(--gb-brown);
+    --bs-btn-hover-border-color: var(--gb-brown);
+    --bs-btn-active-bg: var(--gb-brown-dark);
+    --bs-btn-active-border-color: var(--gb-brown-dark);
+}
+
+/* ---------- Cards ---------- */
+
+.card {
+    background-color: #fff;
+    border: 1px solid var(--gb-beige);
+    border-radius: var(--gb-radius);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0.5rem 1.25rem rgba(92, 67, 49, 0.12);
+    }
+
+/* ---------- Hero banner on the home page ---------- */
+
+.hero {
+    background: linear-gradient(135deg, var(--gb-beige), var(--gb-cream));
+    border-radius: var(--gb-radius);
+    margin-bottom: 2rem;
+}
+
+/* ---------- Forms ---------- */
+
+.form-control,
+.form-select {
+    border-color: var(--gb-sand);
+    border-radius: 0.5rem;
+}
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: var(--gb-brown);
+        box-shadow: 0 0 0 0.2rem rgba(122, 92, 67, 0.2);
+    }
+
+.form-check-input:checked {
+    background-color: var(--gb-brown);
+    border-color: var(--gb-brown);
+}
+
+.form-check-input:focus {
+    border-color: var(--gb-brown);
+    box-shadow: 0 0 0 0.2rem rgba(122, 92, 67, 0.2);
+}
+
+/* ---------- Tables ---------- */
+
+.table {
+    --bs-table-bg: transparent;
+}
+
+    .table thead th {
+        color: var(--gb-muted);
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 0.06em;
+        border-bottom: 2px solid var(--gb-sand);
+    }
+
+    .table tbody tr {
+        transition: background-color 0.15s ease;
+    }
+
+        .table tbody tr:hover {
+            background-color: rgba(233, 223, 208, 0.45);
+        }
+
+/* ---------- Report bars (the width is set per bar in the view) ---------- */
+
+.progress {
+    background-color: var(--gb-beige);
+}
+
+.progress-bar.bg-dark {
+    background-color: var(--gb-brown) !important;
+}
+
+.progress-bar.bg-secondary {
+    background-color: var(--gb-sand) !important;
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    white-space: nowrap;
+    line-height: 60px;
+    background-color: var(--gb-beige);
+    border-top: 1px solid var(--gb-sand) !important;
 }
