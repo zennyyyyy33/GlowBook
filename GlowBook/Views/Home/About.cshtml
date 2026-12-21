@@ -1,5 +1,22 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@{
+﻿@{
+    ViewData["Title"] = "About Us";
 }
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <h1 class="mb-4">About GlowBook</h1>
+
+        <p class="lead">
+            <!-- TODO (yours): write two or three sentences about the business, in your own words -->
+        </p>
+
+        <h2 class="h4 mt-5 mb-3">Why book online?</h2>
+        <ul>
+            <li>See real, up-to-date available times, any day we're open.</li>
+            <li>Choose your service and book in a few clicks.</li>
+            <li>Manage or cancel your appointments from your own dashboard.</li>
+        </ul>
+
+        <a class="btn btn-dark mt-3" asp-controller="Home" asp-action="Contact">Opening hours and contact</a>
+    </div>
+</div>

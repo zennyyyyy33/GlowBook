@@ -1,11 +1,37 @@
-﻿@{
+﻿@model GlowBook.ViewModels.HomeViewModel
+@{
     ViewData["Title"] = "Home";
 }
 
 <section class="text-center py-5">
     <h1 class="display-4">Welcome to GlowBook</h1>
-    <p class="lead">
-        <!-- TODO 1: write a one-line tagline for your beauty and wellness business -->
+    <p class="lead mb-4">
+        <!-- TODO (yours): write your own one-line tagline here -->
     </p>
-    <a class="btn btn-dark btn-lg" asp-controller="Services" asp-action="Index">View our services</a>
+    <a class="btn btn-dark btn-lg me-2" asp-controller="Appointments" asp-action="Book">Book an appointment</a>
+    <a class="btn btn-outline-dark btn-lg" asp-controller="Services" asp-action="Index">View all services</a>
 </section>
+
+@if (Model.FeaturedServices.Any())
+{
+    <section class="py-4">
+        <h2 class="h3 text-center mb-4">Popular services</h2>
+
+        <div class="row">
+            @foreach (var service in Model.FeaturedServices)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">@service.Name</h5>
+                            <p class="card-text">@service.Description</p>
+                            <p class="mb-0">
+                                <strong>R @service.Price.ToString("N2")</strong> &middot; @service.DurationMinutes min
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </section>
+}
