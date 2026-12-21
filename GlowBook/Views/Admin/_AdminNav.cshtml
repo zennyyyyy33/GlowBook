@@ -1,0 +1,16 @@
+@* Admin Navigation Partial View *@
+
+<div class="btn-group" role="group">
+    <a href="@Url.Action("Index", "Admin")" class="btn btn-sm btn-outline-primary">
+        <i class="bi bi-speedometer2"></i> Dashboard
+    </a>
+    <a href="@Url.Action("Appointments", "Admin")" class="btn btn-sm btn-outline-primary">
+        <i class="bi bi-calendar-event"></i> Appointments
+    </a>
+    <a href="@Url.Action("Users", "Admin")" class="btn btn-sm btn-outline-primary">
+        <i class="bi bi-people"></i> Users
+    </a>
+    <a href="@Url.Action("Services", "Admin")" class="btn btn-sm btn-outline-primary">
+        <i class="bi bi-gear"></i> Services
+    </a>
+</div>
