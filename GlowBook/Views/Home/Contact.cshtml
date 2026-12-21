@@ -1,5 +1,45 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model GlowBook.ViewModels.BusinessHoursViewModel
 @{
+    ViewData["Title"] = "Contact Us";
 }
+
+<div class="row g-5">
+    <div class="col-md-6">
+        <h1 class="mb-3">Contact Us</h1>
+        <p class="text-muted">We'd love to hear from you. Get in touch or book online anytime.</p>
+
+        <p class="mb-1"><strong>Email:</strong> hello@glowbook.example</p>
+        <p class="mb-1"><strong>Phone:</strong> 000 000 0000</p>
+        <p class="mb-4"><strong>Address:</strong> 1 Example Street, Johannesburg</p>
+
+        <a class="btn btn-dark" asp-controller="Appointments" asp-action="Book">Book an appointment</a>
+    </div>
+
+    <div class="col-md-6">
+        <h2 class="h4 mb-3">Opening hours</h2>
+
+        <table class="table">
+            <tbody>
+                @foreach (var day in Model.Days)
+                {
+                    // TODO (yours): make today's row stand out.
+                    //   hint: day.DayOfWeek == DateTime.Today.DayOfWeek
+                    //   and add class="fw-bold" to the <tr> when it matches
+                    <tr>
+                        <td>@day.DayOfWeek</td>
+                        <td class="text-end">
+                            @if (day.IsClosed)
+                            {
+                                <span class="text-muted">Closed</span>
+                            }
+                            else
+                            {
+                                @($"{day.OpeningTime:HH:mm} - {day.ClosingTime:HH:mm}")
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
