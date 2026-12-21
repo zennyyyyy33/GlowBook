@@ -1,0 +1,55 @@
+﻿@model GlowBook.ViewModels.CustomerListViewModel
+@{
+    ViewData["Title"] = "Customers";
+}
+
+<h1 class="mb-3">Customers</h1>
+
+<form method="get" asp-controller="AdminCustomers" asp-action="Index" class="row g-2 mb-4">
+    <div class="col-md-6">
+        <input type="text" name="search" value="@Model.Search" class="form-control" placeholder="Search by name or email..." />
+    </div>
+    <div class="col-md-6 d-flex gap-2">
+        <button type="submit" class="btn btn-dark">Search</button>
+        <a asp-controller="AdminCustomers" asp-action="Index" class="btn btn-outline-secondary">Clear</a>
+    </div>
+</form>
+
+@if (!Model.Customers.Any())
+{
+    <p class="text-muted">No customers found.</p>
+}
+else
+{
+    <p class="text-muted small">@Model.Customers.Count customer(s).</p>
+
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Bookings</th>
+                    <th>Last booking</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var customer in Model.Customers)
+                {
+                    <tr>
+                        <td>@customer.FullName</td>
+                        <td>@customer.Email</td>
+                        <td>@(string.IsNullOrWhiteSpace(customer.PhoneNumber) ? "-" : customer.PhoneNumber)</td>
+                        <td>@customer.TotalBookings</td>
+                        <td>@(customer.LastBookingDate?.ToString("d MMM yyyy") ?? "-")</td>
+                        <td>
+                            <a class="btn btn-sm btn-outline-dark" asp-controller="AdminCustomers" asp-action="Details" asp-route-id="@customer.Id">View</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

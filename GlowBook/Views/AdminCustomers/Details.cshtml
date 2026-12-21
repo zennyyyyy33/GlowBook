@@ -1,0 +1,62 @@
+﻿@model GlowBook.ViewModels.CustomerDetailsViewModel
+@using GlowBook.Models
+@{
+    ViewData["Title"] = Model.FullName;
+}
+
+@functions {
+    string BadgeClass(AppointmentStatus status) => status switch
+    {
+        AppointmentStatus.Pending => "bg-warning text-dark",
+        AppointmentStatus.Confirmed => "bg-success",
+        AppointmentStatus.Completed => "bg-primary",
+        AppointmentStatus.Rejected => "bg-danger",
+        _ => "bg-secondary"
+    };
+}
+
+<a class="btn btn-sm btn-outline-secondary mb-3" asp-controller="AdminCustomers" asp-action="Index">&larr; All customers</a>
+
+<h1 class="mb-1">@Model.FullName</h1>
+<p class="text-muted mb-4">
+    @Model.Email
+    @if (!string.IsNullOrWhiteSpace(Model.PhoneNumber))
+    {
+        <span> &middot; @Model.PhoneNumber</span>
+    }
+</p>
+
+<h2 class="h4 mb-3">Booking history</h2>
+
+@if (!Model.Appointments.Any())
+{
+    <p class="text-muted">This customer has no bookings yet.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Service</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var appointment in Model.Appointments)
+                {
+                    <tr>
+                        <td>@appointment.Service?.Name</td>
+                        <td>@appointment.AppointmentDate.ToString("ddd, d MMM yyyy")</td>
+                        <td>@appointment.StartTime.ToString("HH:mm") - @appointment.EndTime.ToString("HH:mm")</td>
+                        <td><span class="badge @BadgeClass(appointment.Status)">@appointment.Status</span></td>
+                        <td>@appointment.CustomerNotes</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

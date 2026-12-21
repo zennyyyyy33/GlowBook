@@ -39,6 +39,7 @@ builder.Services.AddScoped<IAdminAppointmentService, AdminAppointmentService>();
 builder.Services.AddScoped<IDashboardService, DashboardService>();
 builder.Services.AddScoped<IServiceManagementService, ServiceManagementService>();
 builder.Services.AddScoped<IBusinessHoursService, BusinessHoursService>();
+builder.Services.AddScoped<ICustomerManagementService, CustomerManagementService>();
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
