@@ -2,13 +2,20 @@ using GlowBook.Data;
 using GlowBook.Models;
 using GlowBook.Services;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Read the connection string from appsettings.json
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+var configuredConnection = builder.Configuration.GetConnectionString("DefaultConnection")
     ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
+
+// Resolve the SQLite file against the app's own folder, so it is found wherever the host starts the app
+var sqlite = new SqliteConnectionStringBuilder(configuredConnection);
+sqlite.DataSource = Path.GetFullPath(sqlite.DataSource, builder.Environment.ContentRootPath);
+Directory.CreateDirectory(Path.GetDirectoryName(sqlite.DataSource)!);
+var connectionString = sqlite.ToString();
 
 // Register the database context so it can be injected into controllers and services
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
@@ -78,4 +85,5 @@ app.MapControllerRoute(
 
 
 app.Run();
+
 public partial class Program { }
